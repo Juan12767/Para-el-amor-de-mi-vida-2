@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sorpresa Fotos San Valentin</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="lluvia-emojis"></div>
+
+    <div id="encabezado-container">
+        <div id="brillo">¡Feliz Día de San Valentín! 💞</div>
+    </div>
+    
+    <div class="galeria">
+        <img src="img/1.jfif" >
+        <img src="img/2.jfif" >
+        <img src="img/3.jfif" >
+        <img src="img/4.jpg" >
+        <img src="img/5.jpg" >
+    </div>
+<audio id="musica" loop>
+    <source src="music/TikVid.io_7557921551790738696.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    document.addEventListener("click", function () {
+        document.getElementById("musica").play();
+    }, { once: true });
+</script>
+<script>
+const emojis = ["💞","💜","💗","💘","✨"];
+
+function crearEmoji() {
+    const emoji = document.createElement("div");
+    emoji.classList.add("emoji");
+    emoji.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+
+    emoji.style.left = Math.random() * 100 + "vw";
+    emoji.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    emoji.style.fontSize = (Math.random() * 20 + 20) + "px";
+
+    document.querySelector(".lluvia-emojis").appendChild(emoji);
+
+    setTimeout(() => {
+        emoji.remove();
+    }, 5000);
+}
+
+setInterval(crearEmoji, 300);
+</script>
+
+</body>
+</html>
